@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="312" viewBox="0 0 1024 312">
+<rect width="1024" height="312" rx="22" fill="#0e3240"/>
+<g font-family="Arial,sans-serif" fill="#fafafa"><text x="52" y="61" fill="#91e7be" font-size="17" letter-spacing="3">BAYLINE   /   VALUATION LAB</text><text x="49" y="138" font-size="62" font-weight="700">$16,200,000</text><text x="52" y="182" font-size="23">50,000 sf  ×  $324.00 per sf</text>
+<path stroke="#50bd98" stroke-width="14" d="M52 222H264"/><path stroke="#e9b35d" stroke-width="14" d="M268 222H395"/><path stroke="#8daae1" stroke-width="14" d="M399 222H484"/>
+<text x="52" y="270" font-size="18" fill="#c0dcdd">A  50%　　　 B  30%　　　 C  20%</text></g>
+<g transform="translate(552 42) scale(1.45)">
+<path fill="#d0e7de" d="M2 90 158 17 298 80 143 155Z"/><path fill="#105749" d="M34 50 139 96V145L34 99Z"/><path fill="#347969" d="M139 96 263 38V87L139 145Z"/><path fill="#87d1b4" d="M34 50 157 0 263 38 139 96Z"/><path stroke="#f2f5f3" stroke-width="5" d="M78 52 161 16M104 62 187 25M130 72 213 35"/><g transform="matrix(1 -.46 0 1 153 108)"><path fill="#d3f2e6" d="M0 0H23V30H0ZM33 0H56V30H33ZM66 0H89V30H66Z"/><path stroke="#103747" stroke-width="3" d="M0 12H23M33 12H56M66 12H89M0 19H23M33 19H56M66 19H89"/></g><path stroke="#a0dfcb" stroke-width="10" d="M47 76 119 107"/></g></svg>
