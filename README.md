@@ -1,6 +1,27 @@
-# Bayline — Industrial real estate toolkit
+# Bayline | Industrial real estate toolkit
 
-Bayline is a browser-based tool for Canadian industrial brokers and occupiers. It combines sales and lease registers, editable valuation presentations, a warehouse layout comparison and four financial calculators.
+[**Try the interactive valuation demo ↗**](https://bayline-demo.ryanpiluke.chatgpt.site) · [Run the full toolkit](#run-locally) · [Workflow](#workflow) · [License](#license)
+
+[![Fictional warehouse example with 50,000 square feet at $324 per square foot, valued at $16.2 million](demo/valuation.svg)](https://bayline-demo.ryanpiluke.chatgpt.site)
+
+Bayline helps Canadian industrial brokers and occupiers compare deals, plan warehouse space and explain a valuation. The public demo uses three invented sales. It requires no account or installation.
+
+### Try a 30-second valuation
+
+1. Open the demo and start with the 50,000 sf warehouse. The relative weights of 5, 3 and 2 give a rate of **$324/sf**.
+2. Set Mill Court to zero. Excluding the highest-priced sale lowers the estimate to about **$15.64 million**.
+3. Move the condition adjustment to +5% to model a superior subject. Open **How the estimate works** to check the calculation, then reset.
+
+For an offline demonstration, download [the standalone HTML file](demo/index.html) and open it in a browser. It has no dependencies. Keep real client data out of public issues, screenshots and commits.
+
+### Inside the full toolkit
+
+| Task | Tools |
+| --- | --- |
+| Compare transactions | Sale and lease registers, CSV imports and local document extraction |
+| Explain an opinion of value | Comparable selection, signed adjustments, weighted pricing and an editable presentation |
+| Compare buildings | Warehouse capacity and occupancy costs |
+| Model a transaction | Four financial calculators with editable assumptions |
 
 ## Run locally
 
