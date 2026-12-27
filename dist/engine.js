@@ -19,15 +19,15 @@ function value(a,sales){
  return {chosen,total,rate,base,low:base*(1-a.band/100),high:base*(1+a.band/100),ask:base*(1+a.premium/100)}
 }
 function layout(s){return scheme(s)}
-function parseCSV(text){
+function parseCSV(text,separator=',',partial=false){
  const rows=[];let row=[],cell='',quoted=false
  for(let i=0;i<text.length;i++){
   const c=text[i]
   if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}
-  else if(!quoted&&(c===','||c==='\n')){row.push(cell.trim());cell='';if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[]}}
+  else if(!quoted&&(c===separator||c==='\n')){row.push(cell.trim());cell='';if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[]}}
   else cell+=c
  }
- if(quoted)throw Error('Unclosed CSV quote')
+ if(quoted&&!partial)throw Error('Unclosed CSV quote')
  row.push(cell.trim());if(row.some(Boolean))rows.push(row)
  return rows
 }

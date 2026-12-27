@@ -5,7 +5,8 @@ const navigation=[
  ['capacity','Warehouse','M2 21V8l10-5 10 5v13H2M6 21V11h12v10M6 14h12M6 17h12'],
  ['leases','Leases','M6 3h12v18H6zM9 8h6M9 12h6M9 16h3'],
  ['calculators','Calculators','M5 2h14v20H5zM8 6h8M8 11h1m3 0h1m3 0h1M8 16h1m3 0h1m3 0h1'],
- ['overview','Overview','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z']
+ ['overview','Overview','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],
+ ['salesforce','Salesforce','M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6']
 ]
 const leaseSpec={address:spec.address,city:spec.city,date:['Lease date','date'],area:spec.area,clear:spec.clear,net:['Net $/sf/year',0],tmi:['TMI $/sf/year',0],years:['Years',1,50,1],bump:['Net increase (%)',0,100],infl:['TMI growth (%)',0,100],free:['Free base months',0,600,1],ti:['TI allowance $/sf',0],source:spec.source}
 const recordId=s=>[s.address,s.city,s.date].join('|').toLowerCase().replace(/[\s.,-]+/g,'')
@@ -40,7 +41,7 @@ function save(){
  catch{status('Temporary session · Back up now')}
 }
 async function startStudio(){
- el('nav').innerHTML=[5,0,3,1,2,4].map(i=>{
+ el('nav').innerHTML=[5,0,3,1,2,4,6].map(i=>{
  const [slug,name,path]=navigation[i]
  return `<button id="nav${i}" onclick="go(${i})"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>${name}</button>`
  }).join('')
@@ -82,7 +83,7 @@ function go(i){
  mode=i
  history.replaceState(null,'','#'+navigation[i][0])
  navigation.forEach((n,k)=>el('nav'+k).classList.toggle('on',i===k))
- ;[salesPage,bovPage,capacity,leases,()=>page.innerHTML='<iframe title="Financial calculators" src="calculators.html" style="width:100%;height:82vh;border:0"></iframe>',overview][i]()
+ ;[salesPage,bovPage,capacity,leases,()=>page.innerHTML='<iframe title="Financial calculators" src="calculators.html" style="width:100%;height:82vh;border:0"></iframe>',overview,reports][i]()
  window.scrollTo(0,0)
 }
 function overview(){
@@ -148,7 +149,7 @@ function leaseEdit(i=-1){
  modal.innerHTML='<form id="leaseForm"><h2>Lease details</h2>'+fields(leaseSpec,db.leases[i]||{date:today(),years:5,bump:3,infl:3,free:0,ti:0},'l')+'<p class="warn" id="leaseError"></p><button class="primary">Save lease</button> <button type="button" onclick="modal.close()">Cancel</button>'+(i>=0?'<button type="button" id="removeLease">Delete</button>':'')+'</form>'
  modal.showModal()
  if(i>=0)el('removeLease').onclick=()=>{if(confirm('Delete lease?')){db.leases.splice(i,1);save();modal.close();leases()}}
- el('leaseForm').onsubmit=e=>{e.preventDefault();try{const l=read(leaseSpec,'l');if(l.free>l.years*12)throw Error('Free months exceed the term.');db.leases[i<0?db.leases.length:i]=l;save();modal.close();leases()}catch(e){el('leaseError').textContent=e.message}}
+ el('leaseForm').onsubmit=e=>{e.preventDefault();try{const l=read(leaseSpec,'l');if(l.free>l.years*12)throw Error('Free months exceed the term.');db.leases[i<0?db.leases.length:i]={...db.leases[i],...l};save();modal.close();leases()}catch(e){el('leaseError').textContent=e.message}}
 }
 function leaseCSV(){
  const keys=Object.keys(leaseSpec)

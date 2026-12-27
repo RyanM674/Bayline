@@ -26,6 +26,16 @@ Open http://127.0.0.1:8080 in a modern browser. The build copies PDF.js and Pptx
 
 Never commit confidential data, client files, exports or backups to this repository. Report issues with fictional examples only.
 
+## Salesforce and Rethink reports
+
+Select My deals, then Salesforce. Choose an unencrypted XLSX or CSV details report with one record per row, CAD amounts, numeric dates and imperial units. Maximum file size is 20 MB, with up to 30,000 rows and 500 columns per sheet. For custom field labels, review the worksheet, header row, type, date order and mapping. A sample CSV is available in preview mode. No credentials, server connection or Salesforce write access is used.
+
+Sales and lease comparables enter their existing registers. Properties, contacts, opportunities and expiries are searchable in Saved records. Files remain local. Backups include imported records. Do not store backups in this public repository.
+
+Prefer Salesforce IDs, keeping their case and 15 or 18 characters intact. Without IDs the fallback matches address, city and sale date for sales, with suite and tenant included for lease comparables. Other matches use property address and city, contact email, opportunity name plus account and close date, or lease address plus tenant, suite and expiry. Changed keys without IDs can create new records. The first valid row wins within a file. Blank cells preserve prior data. Updates require explicit selection and confirmation. Check the preview and back up before applying. Imports do not remove records missing from a later report.
+
+The importer reads stored spreadsheet values. Recalculate workbooks before exporting and supply annual percentages as whole percentage points. Lease terms must be whole years. Always verify assumptions and field mappings before relying on outputs.
+
 ## Models
 
 - Lease comparison adds base rent, taxes, maintenance and insurance (TMI), and one-time tenant costs net of allowances. The two spaces can differ in area. Initial free months waive base rent only. Costs are nominal and upfront costs appear in year one.
