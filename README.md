@@ -1,6 +1,6 @@
 # Bayline — Industrial real estate toolkit
 
-Bayline is a browser-based tool for Canadian industrial brokers and occupiers. It combines a comparable sales register, editable valuation presentations, a warehouse layout comparison and four financial calculators.
+Bayline is a browser-based tool for Canadian industrial brokers and occupiers. It combines sales and lease registers, editable valuation presentations, a warehouse layout comparison and four financial calculators.
 
 ## Run locally
 
@@ -13,15 +13,16 @@ npm test
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
-Open http://127.0.0.1:8080 in a modern browser. The build copies PDF.js and PptxGenJS with their licenses into dist/vendor and adapts the PowerPoint module to use a small text-only ZIP writer. Serve the complete built dist directory. Opening HTML directly from a file can block these modules.
+Open http://127.0.0.1:8080 in a modern browser. The build copies PDF.js and PptxGenJS with their licenses into dist/vendor and adapts the PowerPoint module to use a local ZIP writer for XML and images. Serve the complete built dist directory. Opening HTML directly from a file can block these modules.
 
 ## Workflow
 
-1. Explore Fictional examples or select My deals for an empty register. Local browser storage is specific to your device and origin. It is not encrypted by this app. Clearing browser data can remove records. Export private JSON backups regularly and restore them in the matching workspace. Avoid concurrent edits in multiple tabs. Store client information only where authorized.
-2. Add a sale or download the CSV template from Import CSV. Use year-month-day dates and CAD. PDF extraction searches the first 15 pages of selectable text for common labels. It cannot read image-only flyers. Check every suggestion against verified sale evidence. PDF files stay in the browser. No market feed or geocoding service is connected.
-3. For valuation, adjust each sale by subtracting excess land, dividing by building area, then applying the manual percentage adjustment. Enter the subject, choose sales and assign relative points. Suggestions use size, clear height, distance or municipality, age, buyer type and loading. The score is a heuristic. Confirm selection manually. Sales after the valuation date are excluded. The weighted rate applies to the subject area, with subject excess land added once. Range and asking price use editable percentage assumptions. Review the narrative, then download an editable PowerPoint. Only one subject is active per workspace. Back up before changing subjects and regenerate edited narrative when appropriate.
-4. Compare warehouse layouts. Each module has two single-deep faces, one aisle and a gap. Rows run down the length. Net depth excludes staging and cross-aisle allowances. Floor positions count as level one. Effective capacity is the gross count times target utilization, rounded down. Schematics are illustrative. Obtain site-specific engineering and fire protection review before implementation.
-5. Open Calculators for the original four tools. These inputs reset on reload. Their CSV exports include assumptions.
+1. Explore Fictional examples or select My deals for an empty register. Version 2 data is copied into IndexedDB on the first visit. Local browser storage is specific to your device and origin. It is not encrypted by this app. Clearing browser data can remove records. Export private JSON backups regularly and restore them in the matching workspace. Avoid concurrent edits in multiple tabs. Store client information only where authorized.
+2. Add a sale or download the CSV template from Import CSV. Use year-month-day dates and CAD. PDF extraction searches up to 15 pages for common labels. English OCR runs locally for images and PDF pages with little selectable text. Clean JPEG and PNG images are recommended. Check every suggestion against verified sale evidence. PDF files stay in the browser. No market feed or geocoding service is connected. Add coordinates manually. The interactive map uses a local grid by default. Optional street tiles reveal the viewed area to OpenStreetMap. The presentation uses a separate relative coordinate plot.
+3. For valuation, adjust each sale by subtracting excess land, dividing by building area, applying the manual percentage adjustment, then adding signed dollar-per-sf adjustments. These edits change that sale across valuations. Use a positive adjustment for a comparable that is inferior to the subject. Log your rationale in the source notes. Enter the subject, choose sales and assign relative points. Suggestions use size, clear height, distance or municipality, age, buyer type and loading. The score is a heuristic. Confirm selection manually. Sales after the valuation date are excluded. The weighted rate applies to the subject area, with subject excess land added once. Range and asking price use editable percentage assumptions. Review the narrative, then download an editable PowerPoint. Use Save a copy before starting another property. Saved drafts reopen against current comparable details matched by address, city and date. Export a deck for a fixed record. Regenerate edited narrative where needed. Attach only authorized images and logos. Mark the aerial by clicking its corners. Optional market, experience and fee sections are left out when blank.
+4. Compare warehouse layouts. Choose single or double depth or floor stacking. Each module has two faces, one working aisle and a gap. Enter a pallet target for minimum rectangular floor area at a fixed width up to 5,000 feet deep. Floor plan overlays are for visual reference only. Set exclusions, staging and dimensions yourself. Only rack bays affected by the modeled column buffer are removed. Rows run down the length. Net depth excludes staging and cross-aisle allowances. Floor positions count as level one. Effective capacity is the gross count times target utilization, rounded down. Schematics are illustrative. Obtain site-specific engineering and fire protection review before implementation.
+5. Add lease records in Leases. Effective annual rent includes escalation, free base months and tenant improvements. Average annual cost includes TMI.
+6. Open Calculators for the original four tools. These inputs reset on reload. Their CSV exports include assumptions.
 
 Never commit confidential data, client files, exports or backups to this repository. Report issues with fictional examples only.
 
@@ -37,6 +38,10 @@ These screening models use whole years and annual escalations. They omit income 
 ## Development
 
 Run node test.js from the project root with Node.js 22.13 or later. The calculation functions live in dist/model.js and the browser interface in dist/ui.js. To contribute, provide a fictional reproducible case, expected results, and a test for formula changes.
+
+## Dependencies
+
+The build also serves Tesseract.js, its CPU-only English language model and Leaflet locally. To supply your own English model, set TESSDATA_ENGLISH to the absolute path of eng.traineddata before building.
 
 ## License
 

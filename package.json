@@ -1,1 +1,17 @@
-{"name":"bayline","version":"2.0.0","private":true,"scripts":{"build":"node build.cjs","test":"node test.js && node check.cjs"},"dependencies":{"pdfjs-dist":"5.6.205","pptxgenjs":"4.0.1"}}
+{
+  "name": "bayline",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.js && node check.cjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "5.6.205",
+    "pptxgenjs": "4.0.1",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "leaflet": "1.9.4"
+  }
+}

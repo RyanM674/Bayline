@@ -25,3 +25,19 @@ buildDeck(s,v,draft(s,v),true).then(async b=>{
  if(process.argv[2])require('fs').writeFileSync(process.argv[2],Buffer.from(await b.arrayBuffer()))
  console.log('Deal models and deck generation passed')
 })
+const {scheme,reverse,leaseCost}=engine
+assert.equal(adjusted({...s,heightAdj:10,shippingAdj:-5,locationAdj:2,marketAdj:-3}),304)
+assert.equal(leaseCost({net:20,area:100,tmi:5,free:3,bump:0,infl:0,ti:5,years:2}).effective,15)
+assert.equal(reverse(wh,3000).area.toFixed(0),'71400')
+assert.equal(reverse({...wh,use:0},100),null)
+assert.equal(scheme({...wh,system:'Double deep'}).count,3024)
+assert.equal(scheme({...wh,system:'Floor stack',stack:2}).levels,2)
+assert(scheme({...wh,columnX:50,columnY:40,pad:3}).count<scheme(wh).count)
+for(const system of ['Selective','Double deep','Floor stack']){
+ for(const target of [50,500,2000,3000]){
+ const cfg={...wh,system,columnX:50,columnY:40,pad:3,office:1500,stack:2}
+ const result=reverse(cfg,target)
+ assert(result.available>=target)
+ assert(scheme({...cfg,depth:result.depth-.01}).usable<target)
+ }
+}

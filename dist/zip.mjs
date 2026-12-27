@@ -2,13 +2,13 @@
 export default class XmlArchive{
  parts=[]
  folder(){return this}
- file(name,content){if(typeof content!=='string')throw Error('Unsupported part');this.parts.push([name,content]);return this}
+ file(name,content,options){if(typeof content!=='string')throw Error('Unsupported part');this.parts.push([name,content,options?.base64]);return this}
  async generateAsync(){
   const data=[],directory=[],enc=new TextEncoder()
   const word=n=>[n&255,n>>>8&255],long=n=>[...word(n),...word(n>>>16)]
   let size=0
-  for(const [name,text] of this.parts){
-   const n=enc.encode(name),b=enc.encode(text)
+  for(const [name,text,binary] of this.parts){
+   const n=enc.encode(name),b=binary?Uint8Array.from(atob(text),c=>c.charCodeAt(0)):enc.encode(text)
    let crc=-1
    for(const v of b){crc^=v;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
    const meta=[20,0,0,8,0,0,0,0,33,0,...long(~crc),...long(b.length),...long(b.length),...word(n.length),0,0]
